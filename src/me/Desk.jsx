@@ -1,10 +1,10 @@
-import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { apiSend } from '../api/client.js';
 import { useApi } from '../hooks/useApi.js';
 import { useAction } from '../hooks/useAction.js';
 import { useLanguage } from '../i18n/useLanguage.js';
 import { useKey } from '../key/useKey.js';
+import DeskSection from '../components/DeskSection.jsx';
 import ActionError from '../components/ActionError.jsx';
 import LoadState from '../components/LoadState.jsx';
 import TrustBadge from '../components/TrustBadge.jsx';
@@ -71,16 +71,6 @@ export default function Desk({ onNewKey }) {
         <p className="annotation">{t('desk.drafts')}</p>
       </DeskSection>
     </>
-  );
-}
-
-function DeskSection({ title, empty, children }) {
-  const id = useId();
-  return (
-    <section aria-labelledby={id} className="project-section">
-      <h2 id={id} className="section-title">{title}</h2>
-      {empty ? <p className="annotation">{empty}</p> : children}
-    </section>
   );
 }
 

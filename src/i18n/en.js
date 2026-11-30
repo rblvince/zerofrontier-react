@@ -25,7 +25,6 @@ const en = {
     me: { title: 'My desk', lead: 'Your key, your level, your missions and your review queue.' },
     curator: { title: 'Curator', lead: 'Projects to publish, orphaned reviews, captain handover.' },
   },
-  soon: 'Surveyed in the next stage.',
   load: {
     loading: 'Taking soundings…',
     offline: 'The API did not answer. Is the server running?',
@@ -144,6 +143,19 @@ const en = {
     submit: 'Propose it',
     done: 'Proposed. A curator will publish it; meanwhile it waits on your desk.',
     toDesk: 'Go to my desk',
+  },
+  curator: {
+    keyHint: 'Get a key to open the curator’s desk',
+    unpublished: 'Waiting to be published',
+    noUnpublished: 'Nothing waits to be published.',
+    orphans: 'Reviews waiting over 7 days',
+    noOrphans: 'No review has waited more than 7 days.',
+    missionCount: '{count} missions',
+    captain: 'Captain',
+    read: 'Read the project',
+    publish: 'Publish',
+    heir: 'Hand the project over to',
+    handOver: 'Hand over',
   },
   notFound: {
     title: 'Limit of survey',
