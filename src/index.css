@@ -145,3 +145,67 @@ a:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .chart-button { transition: none; }
 }
+
+/* f10: filters, lists and the board. People's names are the only red ink. */
+.person { color: var(--landing); font-style: normal; }
+
+.load-error {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--ink);
+  background: color-mix(in srgb, var(--land) 55%, transparent);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.filter { display: grid; gap: 0.3rem; min-width: 11rem; }
+
+.chart-select {
+  border-radius: 0;
+  border-color: var(--ink);
+  background-color: var(--paper);
+  font-family: var(--font-text);
+}
+
+.chart-select:focus { border-color: var(--sounding); box-shadow: 0 0 0 2px var(--sounding); }
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+}
+
+/* Each mission is a square of the survey grid. */
+.mission-card {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 1.1rem 1.2rem 1.3rem;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.mission-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0; font-size: 0.85em; }
+.mission-title { margin: 0; font-family: var(--font-title); font-size: 1.35rem; font-weight: 400; }
+.mission-brief { margin: 0; }
+
+.project-list { display: grid; gap: 2rem; margin: 0; padding: 0; list-style: none; }
+.project-row { max-width: 65ch; padding-bottom: 1.5rem; border-bottom: 1px solid color-mix(in srgb, var(--sounding) 45%, transparent); }
+.project-row p { margin-bottom: 0.4rem; }
+.project-title,
+.section-title { font-family: var(--font-title); font-weight: 400; }
+.project-title { font-size: 1.8rem; margin-bottom: 0.4rem; }
+.project-title a { color: var(--ink); text-decoration-color: var(--sounding); }
+.project-section { margin-top: 3rem; }
+.section-title { font-size: 1.6rem; margin-bottom: 1rem; }
+
+.credits { display: grid; gap: 0.6rem; }
+.credits div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.credits dd { margin: 0; }

@@ -10,7 +10,8 @@ React 19 · Vite · React Router · Bootstrap. The API lives in
 
 ```bash
 pnpm install
-pnpm dev     # http://localhost:5173
+cp .env.example .env   # VITE_API_URL: where the API listens
+pnpm dev     # http://localhost:5173 (start the API first)
 pnpm test
 pnpm lint
 ```
@@ -30,9 +31,9 @@ The strings live in `src/i18n/en.js`; a missing one shows its key on the page. E
 | Path | Page |
 |---|---|
 | `/` | home: motto |
-| `/missions` | open missions |
-| `/projects` | published projects |
-| `/projects/:id` | a project |
+| `/missions` | open missions of every project, by role and size |
+| `/projects` | published projects, by category and language |
+| `/projects/:id` | a project: detail, board, credits |
 | `/propose` | propose a project |
 | `/me` | my desk |
 | `/curator` | curator |
@@ -41,6 +42,6 @@ The strings live in `src/i18n/en.js`; a missing one shows its key on the page. E
 ## Stages
 
 - [x] **f9** React and layout — routes, shared layout, 404, `t()` everywhere, `LanguageContext`
-- [ ] **f10** Fetch and CORS — Missions, Projects, Project pages
+- [x] **f10** Fetch and CORS — Missions, Projects, Project pages
 - [ ] **f11** React CRUD — key dialog, take / deliver / review, propose, `/me`, `/curator`
 - [ ] **f12** Authentication

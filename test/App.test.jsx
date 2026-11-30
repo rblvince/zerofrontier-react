@@ -1,6 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import App from '../src/App.jsx';
+
+// The layout must stand before any data arrives: the API never answers here.
+beforeEach(() => vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {}))));
+afterEach(() => vi.unstubAllGlobals());
 
 function visit(path) {
   window.history.pushState({}, '', path);
