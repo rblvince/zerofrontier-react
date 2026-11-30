@@ -209,3 +209,66 @@ a:focus-visible,
 .credits { display: grid; gap: 0.6rem; }
 .credits div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .credits dd { margin: 0; }
+
+/* f11: the key, the desk and the forms. Inputs are ruled lines on the chart, not rounded boxes. */
+.chart-button:disabled { opacity: 0.45; cursor: not-allowed; background: var(--land); }
+.chart-button.is-quiet { background: transparent; }
+.chart-button.is-quiet:hover:not(:disabled) { background: var(--land); }
+button.chart-button { cursor: pointer; }
+
+.chart-input {
+  border-radius: 0;
+  border-color: var(--ink);
+  background-color: var(--paper);
+  font-family: var(--font-text);
+}
+.chart-input:focus { border-color: var(--sounding); box-shadow: 0 0 0 2px var(--sounding); background-color: var(--paper); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.check { display: flex; gap: 0.6rem; align-items: baseline; }
+.check input { accent-color: var(--ink); flex-shrink: 0; }
+
+.mission-form { display: grid; gap: 0.5rem; margin-top: 0.6rem; padding-top: 0.8rem; border-top: 1px dashed var(--sounding); }
+.mission-form .annotation { margin: 0; font-size: 0.9em; }
+.mission-done { margin: 0.6rem 0 0; font-family: var(--font-label); letter-spacing: 0.06em; }
+
+/* A square above the volunteer's level: unsurveyed waters, hatched and faded. */
+.mission-card.is-locked {
+  color: var(--ink-soft);
+  background: repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--hill) 22%, transparent) 9px 10px);
+}
+
+.key-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem; margin-top: 1rem; }
+.desk-form { display: grid; gap: 0.5rem; align-content: start; max-width: 32rem; }
+.desk-form .section-title { margin-bottom: 0.5rem; }
+.desk-form .annotation { margin: 0; }
+.desk-form .chart-button { justify-self: start; margin-top: 0.4rem; }
+
+.key-dialog::backdrop { background: color-mix(in srgb, var(--ink) 55%, transparent); }
+.key-dialog {
+  width: min(100% - 2rem, 34rem);
+  color: var(--ink);
+  padding: 1.6rem 1.8rem;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -7px;
+}
+.key-value {
+  display: block;
+  padding: 0.8rem 1rem;
+  border: 1px dashed var(--ink);
+  color: var(--ink);
+  background: var(--land);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.trust-badge { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; margin-block: 0.5rem 1rem; }
+.trust-badge strong { font-family: var(--font-title); font-weight: 400; font-size: 1.4rem; }
+
+.since-visit { margin-top: 2rem; padding: 1rem 1.2rem; border-left: 3px solid var(--sounding); background: color-mix(in srgb, var(--land) 45%, transparent); }
+.since-visit ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.review-note { margin: 0; padding-left: 0.8rem; border-left: 2px solid var(--ink); font-style: italic; }
+.desk-projects { margin: 0 0 0.6rem; padding-left: 1.2rem; }

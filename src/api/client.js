@@ -17,14 +17,33 @@ export class ApiError extends Error {
 
 /**
  * @param {string} path API path with its query, e.g. "/missions?size=S"
- * @param {{ signal?: AbortSignal }} [options]
+ * @param {{ signal?: AbortSignal, key?: string|null }} [options]
  * @returns {Promise<unknown>} the parsed JSON body
  */
-export async function apiGet(path, { signal } = {}) {
-  const res = await fetch(`${API_URL}${path}`, { signal });
-  const body = await res.json().catch(() => null);
+export function apiGet(path, { signal, key } = {}) {
+  return request('GET', path, { signal, key });
+}
+
+/**
+ * A write: JSON body, volunteer key in X-Volunteer-Key (SPEC §5).
+ * @param {'POST'|'PATCH'|'PUT'} method
+ * @param {string} path
+ * @param {{ body?: object, key?: string|null }} [options]
+ * @returns {Promise<unknown>}
+ */
+export function apiSend(method, path, { body, key } = {}) {
+  return request(method, path, { body, key });
+}
+
+async function request(method, path, { signal, key, body }) {
+  const headers = {
+    ...(body && { 'Content-Type': 'application/json' }),
+    ...(key && { 'X-Volunteer-Key': key }),
+  };
+  const res = await fetch(`${API_URL}${path}`, { method, headers, signal, body: body && JSON.stringify(body) });
+  const parsed = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new ApiError(res.status, body?.code ?? 'UNKNOWN', body?.message ?? `Request failed (${res.status}).`);
+    throw new ApiError(res.status, parsed?.code ?? 'UNKNOWN', parsed?.message ?? `Request failed (${res.status}).`);
   }
-  return body;
+  return parsed;
 }

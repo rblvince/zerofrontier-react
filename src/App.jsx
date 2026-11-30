@@ -7,17 +7,19 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import MissionsPage from './pages/MissionsPage.jsx';
 import ProjectsPage from './pages/ProjectsPage.jsx';
 import ProjectPage from './pages/ProjectPage.jsx';
+import MePage from './pages/MePage.jsx';
+import { KeyProvider } from './key/KeyProvider.jsx';
 
 // The frontend routes of SPEC §6 still waiting for their stage; the manifesto arrives at LAUNCH.
 const SECTIONS = [
   { path: '/propose', page: 'propose' },
-  { path: '/me', page: 'me' },
   { path: '/curator', page: 'curator' },
 ];
 
 export default function App() {
   return (
     <LanguageProvider>
+      <KeyProvider>
       <BrowserRouter>
         <Routes>
           <Route element={<DefaultLayout />}>
@@ -25,6 +27,7 @@ export default function App() {
             <Route path="/missions" element={<MissionsPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:id" element={<ProjectPage />} />
+            <Route path="/me" element={<MePage />} />
             {SECTIONS.map(({ path, page }) => (
               <Route key={path} path={path} element={<SectionPage page={page} />} />
             ))}
@@ -32,6 +35,7 @@ export default function App() {
           </Route>
         </Routes>
       </BrowserRouter>
+      </KeyProvider>
     </LanguageProvider>
   );
 }

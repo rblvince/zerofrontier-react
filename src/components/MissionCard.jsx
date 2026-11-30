@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/useLanguage.js';
 
-/** One square of the map: a mission, with its project when shown outside it. */
-export default function MissionCard({ mission, showProject = false }) {
+/**
+ * One square of the map: a mission, with its project when shown outside it.
+ * `children` holds what the viewer can do with it; a locked square is greyed (SPEC §6).
+ */
+export default function MissionCard({ mission, showProject = false, isLocked = false, children }) {
   const { t } = useLanguage();
   const titleId = `mission-${mission.id}`;
   return (
-    <article className="mission-card" aria-labelledby={titleId}>
+    <article className={`mission-card${isLocked ? ' is-locked' : ''}`} aria-labelledby={titleId}>
       <p className="chart-label mission-meta">
         <span>{mission.role}</span>
         <span>{t('missions.size', { size: mission.size })}</span>
@@ -21,6 +24,7 @@ export default function MissionCard({ mission, showProject = false }) {
         </p>
       )}
       {mission.volunteer && <p className="person">{mission.volunteer}</p>}
+      {children}
     </article>
   );
 }
