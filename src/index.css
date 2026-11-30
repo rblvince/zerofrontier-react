@@ -272,3 +272,13 @@ button.chart-button { cursor: pointer; }
 .since-visit ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 .review-note { margin: 0; padding-left: 0.8rem; border-left: 2px solid var(--ink); font-style: italic; }
 .desk-projects { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+
+/* /propose: the project, then its first squares of the map */
+.propose-form { display: grid; gap: 1.6rem; max-width: 46rem; }
+.propose-block { display: grid; gap: 0.5rem; border: 0; padding: 0; margin: 0; }
+.propose-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.8rem; }
+.propose-mission { display: grid; gap: 0.4rem; padding: 0.8rem 0 0.4rem 1rem; margin: 0.4rem 0; border: 0; border-left: 2px solid var(--sounding); }
+.propose-mission > .chart-button { justify-self: start; }
+.propose-counter { font-variant-numeric: tabular-nums; margin: 0; color: var(--ink-soft); }
+.propose-counter.is-ready { color: var(--ink); }
+.propose-form > .chart-button { justify-self: start; }

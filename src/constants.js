@@ -9,3 +9,8 @@ export const LEVEL_APPROVALS = { 1: 1, 2: 3 };
 export const NICKNAME_PATTERN = '[A-Za-z0-9_\\-]{2,24}';
 export const TOOLS_MAX = 200;
 export const NOTE_MAX = 280;
+export const LICENSES = ['MIT', 'APACHE_2', 'CC_BY_4', 'CC_BY_SA_4'];
+export const TITLE_MAX = 120;
+export const PITCH_MAX = 160;
+// A proposal needs at least this many missions, and at least half of them S.
+export const MIN_MISSIONS = 3;

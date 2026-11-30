@@ -8,11 +8,11 @@ import MissionsPage from './pages/MissionsPage.jsx';
 import ProjectsPage from './pages/ProjectsPage.jsx';
 import ProjectPage from './pages/ProjectPage.jsx';
 import MePage from './pages/MePage.jsx';
+import ProposePage from './pages/ProposePage.jsx';
 import { KeyProvider } from './key/KeyProvider.jsx';
 
 // The frontend routes of SPEC §6 still waiting for their stage; the manifesto arrives at LAUNCH.
 const SECTIONS = [
-  { path: '/propose', page: 'propose' },
   { path: '/curator', page: 'curator' },
 ];
 
@@ -28,6 +28,7 @@ export default function App() {
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:id" element={<ProjectPage />} />
             <Route path="/me" element={<MePage />} />
+            <Route path="/propose" element={<ProposePage />} />
             {SECTIONS.map(({ path, page }) => (
               <Route key={path} path={path} element={<SectionPage page={page} />} />
             ))}
