@@ -21,7 +21,7 @@ export default function MePage() {
         <>
           <h1 id="page-title" className="page-title" tabIndex={-1}>{t('pages.me.title')}</h1>
           <p className="lead-text">{t('pages.me.lead')}</p>
-          <KeyForms onSignedUp={keepAndShow} onKey={saveKey} />
+          <KeyForms onKeyIssued={keepAndShow} onKey={saveKey} />
         </>
       )}
       {shownKey && <KeyDialog value={shownKey.value} isKept={shownKey.isKept} onClose={() => setShownKey(null)} />}

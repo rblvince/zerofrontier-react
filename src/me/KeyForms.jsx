@@ -5,12 +5,16 @@ import { useLanguage } from '../i18n/useLanguage.js';
 import { NICKNAME_PATTERN } from '../constants.js';
 import ActionError from '../components/ActionError.jsx';
 
-/** No key in this browser: sign up for one, or bring the one already held (checked before it is kept). */
-export default function KeyForms({ onSignedUp, onKey }) {
+/**
+ * No key in this browser: sign up for one, bring the one already held (checked before it is kept),
+ * or recover a lost one with the recovery password (f12).
+ */
+export default function KeyForms({ onKeyIssued, onKey }) {
   return (
     <div className="key-forms">
-      <SignUpForm onSignedUp={onSignedUp} />
+      <SignUpForm onSignedUp={onKeyIssued} />
       <PasteForm onKey={onKey} />
+      <RecoverForm onRecovered={onKeyIssued} />
     </div>
   );
 }
@@ -66,6 +70,39 @@ function PasteForm({ onKey }) {
       />
       <button type="submit" className="chart-button" disabled={check.isBusy}>{t('key.use')}</button>
       <ActionError error={check.error} />
+    </form>
+  );
+}
+
+function RecoverForm({ onRecovered }) {
+  const { t } = useLanguage();
+  const id = useId();
+  const [nickname, setNickname] = useState('');
+  const [password, setPassword] = useState('');
+  const recover = useAction(async () => {
+    const { key } = await apiSend('POST', '/login', { body: { nickname: nickname.trim(), password } });
+    onRecovered(key);
+  });
+  const submit = (event) => {
+    event.preventDefault();
+    recover.run();
+  };
+  return (
+    <form className="desk-form" onSubmit={submit} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="section-title">{t('recovery.lostTitle')}</h2>
+      <p className="annotation">{t('recovery.lostHint')}</p>
+      <label htmlFor={`${id}-nickname`} className="chart-label">{t('recovery.nickname')}</label>
+      <input
+        id={`${id}-nickname`} className="form-control chart-input" value={nickname} required
+        maxLength={24} autoComplete="username" onChange={(e) => setNickname(e.target.value)}
+      />
+      <label htmlFor={`${id}-password`} className="chart-label">{t('recovery.password')}</label>
+      <input
+        id={`${id}-password`} className="form-control chart-input" type="password" value={password} required
+        autoComplete="current-password" onChange={(e) => setPassword(e.target.value)}
+      />
+      <button type="submit" className="chart-button" disabled={recover.isBusy}>{t('recovery.recover')}</button>
+      <ActionError error={recover.error} />
     </form>
   );
 }

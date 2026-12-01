@@ -17,3 +17,6 @@ export const MIN_MISSIONS = 3;
 
 // Days a delivery waits in review before the curator's desk lists it (backend REVIEW_FALLBACK_DAYS).
 export const REVIEW_FALLBACK_DAYS = 7;
+
+// Recovery password (backend PASSWORD_MIN): the API also refuses more than 72 bytes.
+export const PASSWORD_MIN = 8;

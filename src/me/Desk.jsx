@@ -9,6 +9,7 @@ import ActionError from '../components/ActionError.jsx';
 import LoadState from '../components/LoadState.jsx';
 import TrustBadge from '../components/TrustBadge.jsx';
 import DeliverForm from './DeliverForm.jsx';
+import PasswordForm from './PasswordForm.jsx';
 import ReviewItem from './ReviewItem.jsx';
 import { formatDate } from './formatDate.js';
 import { useSinceLastVisit } from './useSinceLastVisit.js';
@@ -70,6 +71,7 @@ export default function Desk({ onNewKey }) {
         </ul>
         <p className="annotation">{t('desk.drafts')}</p>
       </DeskSection>
+      <PasswordForm nickname={desk.volunteer.nickname} hasPassword={desk.volunteer.hasPassword} volunteerKey={key} onDone={reload} />
     </>
   );
 }

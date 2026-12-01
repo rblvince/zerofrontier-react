@@ -29,21 +29,27 @@ const visitPropose = () => {
   return render(<App />);
 };
 
+// Long text is pasted, not typed key by key: what is under test is the form, not the keyboard.
+async function fill(field, text) {
+  await user.click(field);
+  await user.paste(text);
+}
+
 const mission = (n) => screen.getByRole('group', { name: `Mission ${n}` });
 
 async function fillProject() {
   await user.selectOptions(await screen.findByRole('option', { name: 'Games' }).then((o) => o.closest('select')), 'Games');
-  await user.type(screen.getByLabelText('Project title'), '  Tide Tables ');
-  await user.type(screen.getByLabelText('Pitch'), 'Tides for sailors.');
-  await user.type(screen.getByLabelText('Description'), 'A tide table for every harbour.');
+  await fill(screen.getByLabelText('Project title'), '  Tide Tables ');
+  await fill(screen.getByLabelText('Pitch'), 'Tides for sailors.');
+  await fill(screen.getByLabelText('Description'), 'A tide table for every harbour.');
   await user.selectOptions(screen.getByLabelText('Licence'), 'CC_BY_4');
-  await user.type(screen.getByLabelText('Home of the project'), 'https://github.com/zero-frontier/tide-tables');
+  await fill(screen.getByLabelText('Home of the project'), 'https://github.com/zero-frontier/tide-tables');
 }
 
 async function fillMission(n, { title, brief, role = 'code', size = 'S' }) {
   const group = mission(n);
-  await user.type(within(group).getByLabelText('Title'), title);
-  await user.type(within(group).getByLabelText('Done when'), brief);
+  await fill(within(group).getByLabelText('Title'), title);
+  await fill(within(group).getByLabelText('Done when'), brief);
   await user.selectOptions(within(group).getByLabelText('Role'), role);
   await user.selectOptions(within(group).getByLabelText('Size'), size);
 }
