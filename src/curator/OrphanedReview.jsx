@@ -20,6 +20,7 @@ export default function OrphanedReview({ mission, trusted, volunteerKey, onDone 
   const heirs = trusted.filter((v) => v.id !== project.captain.id);
   const handOver = useAction(async () => {
     await apiSend('PATCH', `/projects/${project.id}/captain`, { body: { volunteerId: Number(heirId) }, key: volunteerKey });
+    setHeirId('');
     onDone();
   });
 

@@ -14,3 +14,6 @@ export const TITLE_MAX = 120;
 export const PITCH_MAX = 160;
 // A proposal needs at least this many missions, and at least half of them S.
 export const MIN_MISSIONS = 3;
+
+// Days a delivery waits in review before the curator's desk lists it (backend REVIEW_FALLBACK_DAYS).
+export const REVIEW_FALLBACK_DAYS = 7;

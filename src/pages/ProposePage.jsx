@@ -7,6 +7,7 @@ import { useLanguage } from '../i18n/useLanguage.js';
 import { useKey } from '../key/useKey.js';
 import { MIN_MISSIONS } from '../constants.js';
 import ActionError from '../components/ActionError.jsx';
+import LoadState from '../components/LoadState.jsx';
 import ProjectFields from '../propose/ProjectFields.jsx';
 import MissionFields from '../propose/MissionFields.jsx';
 import { countSmall } from '../propose/countSmall.js';
@@ -66,6 +67,7 @@ function ProposeForm({ volunteerKey }) {
 
   return (
     <form className="propose-form" onSubmit={submit}>
+      {categories.error && <LoadState error={categories.error} />}
       <ProjectFields values={project} categories={categories.data ?? []} onField={setProjectField} />
       <fieldset className="propose-block">
         <legend className="section-title">{t('propose.missions')}</legend>

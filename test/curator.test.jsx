@@ -84,6 +84,8 @@ describe('the curator desk', () => {
     await user.selectOptions(heir, '8');
     await user.click(handOver);
     expect(api.last('PATCH', '/projects/7/captain')).toMatchObject({ key: KEY, body: { volunteerId: 8 } });
+    await waitFor(() => expect(heir).toHaveValue(''));
+    expect(handOver).toBeDisabled();
   });
 
   it('an empty desk says so', async () => {

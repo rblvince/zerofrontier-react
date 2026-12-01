@@ -124,6 +124,17 @@ describe('proposing a project', () => {
     expect(screen.getByRole('link', { name: 'Go to my desk' })).toHaveAttribute('href', '/me');
   });
 
+  it('when the categories do not load, the form says why it cannot be sent', async () => {
+    localStorage.setItem('zf.key', KEY);
+    api = fakeApi({
+      'GET /categories': () => ({ status: 503, body: { code: 'UNAVAILABLE', message: 'The chart room is closed.' } }),
+      'GET /me': DESK,
+    });
+    vi.stubGlobal('fetch', api.fetch);
+    visitPropose();
+    expect(await screen.findByRole('alert')).toHaveTextContent('The chart room is closed.');
+  });
+
   it('a proposal the API refuses shows why and keeps the form', async () => {
     localStorage.setItem('zf.key', KEY);
     api = fakeApi({

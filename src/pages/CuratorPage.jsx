@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useApi } from '../hooks/useApi.js';
 import { useLanguage } from '../i18n/useLanguage.js';
 import { useKey } from '../key/useKey.js';
+import { REVIEW_FALLBACK_DAYS } from '../constants.js';
 import DeskSection from '../components/DeskSection.jsx';
 import LoadState from '../components/LoadState.jsx';
 import UnpublishedItem from '../curator/UnpublishedItem.jsx';
@@ -33,7 +34,8 @@ function CuratorDesk({ volunteerKey }) {
           {desk.unpublished.map((p) => <UnpublishedItem key={p.id} project={p} volunteerKey={volunteerKey} onDone={reload} />)}
         </div>
       </DeskSection>
-      <DeskSection title={t('curator.orphans')} empty={desk.orphanedReviews.length === 0 && t('curator.noOrphans')}>
+      <DeskSection title={t('curator.orphans', { days: REVIEW_FALLBACK_DAYS })}
+        empty={desk.orphanedReviews.length === 0 && t('curator.noOrphans', { days: REVIEW_FALLBACK_DAYS })}>
         <div className="mission-grid">
           {desk.orphanedReviews.map((m) => (
             <OrphanedReview key={m.id} mission={m} trusted={desk.trusted} volunteerKey={volunteerKey} onDone={reload} />

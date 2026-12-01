@@ -94,6 +94,10 @@ describe('the key', () => {
     expect(dialog).toHaveAttribute('open');
     fireEvent(dialog, new Event('cancel', { cancelable: true }));
     expect(screen.getByRole('dialog', { name: 'Your key' })).toBeInTheDocument();
+    // Chromium may still close a modal on a second Escape: the dialog opens itself again.
+    dialog.removeAttribute('open');
+    fireEvent(dialog, new Event('close'));
+    expect(dialog).toHaveAttribute('open');
 
     await user.click(within(dialog).getByRole('button', { name: 'I have saved it' }));
     expect(screen.queryByRole('dialog')).toBeNull();
