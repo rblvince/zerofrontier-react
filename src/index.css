@@ -110,7 +110,60 @@ a:focus-visible,
 .display-title { font-size: var(--text-title); max-width: 14ch; }
 .page-title { font-size: var(--text-page); }
 
-.home { padding-block: 3rem 2rem; }
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  padding-block: 1rem 2rem;
+}
+
+.home-chart { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.home-chart .atoll-chart { width: min(100%, 460px); height: auto; overflow: visible; }
+.home-chart-caption { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.home-chart-caption .chart-label { font-size: 1.6rem; letter-spacing: 0.22em; color: var(--ink); }
+
+@media (max-width: 767.98px) {
+  .home { grid-template-columns: 1fr; }
+  .home-chart .atoll-chart { width: min(80%, 320px); }
+}
+
+/* The atoll at chart scale (design board R3): the island is the nucleus, its depth lines orbit it.
+   Each line turns slowly around the island's centre (280 310 in the viewBox), the middle one
+   the other way. */
+.atoll-island { fill: var(--land); }
+.atoll-orbit {
+  fill: none;
+  stroke: var(--sounding);
+  stroke-width: 1.45;
+  vector-effect: non-scaling-stroke;
+  transform-box: view-box;
+  transform-origin: 280px 310px;
+  animation: atoll-orbit 140s linear infinite;
+}
+.atoll-orbit-2 { stroke-dasharray: 6 6; animation-duration: 190s; animation-direction: reverse; }
+.atoll-orbit-3 { stroke-dasharray: 6 6; animation-duration: 260s; }
+
+@keyframes atoll-orbit { to { transform: rotate(360deg); } }
+
+/* The same orbits, faint and large, behind every sheet. */
+.chart-sheet { position: relative; isolation: isolate; overflow-x: clip; }
+.chart-backdrop {
+  position: absolute;
+  z-index: -1;
+  top: -8rem;
+  right: -14rem;
+  width: min(70vw, 900px);
+  height: auto;
+  opacity: 0.35;
+  pointer-events: none;
+}
+/* The home already shows the whole atoll: no second set of orbits behind the headline. */
+.chart-sheet:has(.home) .chart-backdrop { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .atoll-orbit { animation: none; }
+}
 
 .lead-text {
   max-width: 60ch;
@@ -190,6 +243,8 @@ a:focus-visible,
   padding: 1.1rem 1.2rem 1.3rem;
   border-right: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
+  /* Opaque paper: the backdrop orbits run under the squares, never through the text. */
+  background: var(--paper);
 }
 
 .mission-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0; font-size: 0.85em; }

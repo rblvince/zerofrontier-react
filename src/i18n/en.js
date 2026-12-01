@@ -16,6 +16,7 @@ const en = {
     motto: 'The map ends here. Keep walking.',
     lead: 'An open-source collective of volunteers. Pick a square of the map, deliver it, sign the credits.',
     cta: 'See the open missions',
+    atoll: 'The atoll: a ring-shaped island forming a zero, circled by its depth lines, with one red landing mark',
   },
   pages: {
     missions: { title: 'Missions', lead: 'Open missions, filtered by role and size.' },

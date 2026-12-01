@@ -26,6 +26,21 @@ describe('routes', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('The map ends here. Keep walking.');
   });
 
+  it('the home draws the atoll with its depth lines orbiting the island', () => {
+    const { container } = visit('/');
+    const chart = screen.getByRole('img', { name: 'The atoll: a ring-shaped island forming a zero, circled by its depth lines, with one red landing mark' });
+    expect(chart.querySelectorAll('.atoll-orbit')).toHaveLength(3);
+    expect(chart.querySelector('.atoll-island')).not.toBeNull();
+    expect(container.querySelector('.atoll-chart .atoll-landing')).not.toBeNull();
+  });
+
+  it('every page carries the depth lines faintly behind the sheet, hidden from screen readers', () => {
+    const { container } = visit('/missions');
+    const backdrop = container.querySelector('.chart-backdrop');
+    expect(backdrop).toHaveAttribute('aria-hidden', 'true');
+    expect(backdrop.querySelectorAll('.atoll-orbit').length).toBeGreaterThan(0);
+  });
+
   it.each(PAGES)('%s has its own page inside the layout', (path, title) => {
     visit(path);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title);
